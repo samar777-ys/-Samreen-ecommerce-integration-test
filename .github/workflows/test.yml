@@ -36,6 +36,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # Create users table in GitHub PostgreSQL
+      - name: Create database tables
+        run: psql -h localhost -U postgres -d ecommerce_test -f schema.sql
+        env:
+          PGPASSWORD: postgres
+
       - name: Run tests
         run: npm test
         env:
@@ -43,4 +49,4 @@ jobs:
           DB_HOST: localhost
           DB_NAME: ecommerce_test
           DB_PASSWORD: postgres
-          DB_PORT: 5432
+          DB_PORT: 5432s
